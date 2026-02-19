@@ -10,7 +10,7 @@ import one.digitalinnovation.gof.strategy.ComportamentoDefensivo;
 import one.digitalinnovation.gof.strategy.ComportamentoNormal;
 import one.digitalinnovation.gof.strategy.Robo;
 
-public class Test {
+public class PadroesProjetoApplication {
 
 	public static void main(String[] args) {
 		
