@@ -1,8 +1,3 @@
-Aqui está o seu arquivo `README.md` atualizado e ajustado para refletir fielmente a estrutura de pacotes mostrada na sua imagem (onde o pacote raiz é `br.com.padroes` e a raiz do projeto no diretório é `padroes-projeto-spring`).
-
----
-
-```markdown
 # Padrões de Projeto — Spring Boot
 
 Módulo do desafio **Padrões de Projeto com Java e Spring** — Bootcamp Santander 2026.
@@ -183,8 +178,3 @@ O sistema consulta automaticamente o ViaCEP e persiste o endereço completo.
 * Springdoc OpenAPI 2.x (Swagger)
 * Maven
 
-```
-
-Aliás, para liberar as funcionalidades de todos os apps, ative a [Atividade nos apps do Gemini](https://myactivity.google.com/product/gemini).
-
-```
