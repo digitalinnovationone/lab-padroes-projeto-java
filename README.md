@@ -1,56 +1,180 @@
-# Padrões de Projeto com Java e Spring
+# Padrões de Projeto — Spring Boot
 
-Projeto desenvolvido como parte do **Bootcamp Santander 2026 - AI Java Back-end** na plataforma [DIO](https://www.dio.me/).
+Módulo do desafio **Padrões de Projeto com Java e Spring** — Bootcamp Santander 2026.
 
 ---
 
 ## Descrição
 
-Implementação prática dos padrões de projeto **Singleton**, **Strategy** e **Facade** em dois contextos distintos, organizados como módulos independentes neste repositório.
+API REST que aplica os padrões **Singleton**, **Strategy** e **Facade** no contexto do Spring Boot 3, com integração à API ViaCEP, persistência em H2 e documentação via Swagger.
 
 ---
 
-## Estrutura do Repositório
+## Padrões no Contexto do Spring
+
+| Padrão | Como aparece |
+|---|---|
+| **Singleton** | Todo `@Service` e `@Repository` é gerenciado como Singleton pelo container Spring |
+| **Strategy** | `ClienteService` é a interface — `ClienteServiceImpl` é a implementação injetada via `@Autowired` |
+| **Facade** | `ClienteRestController` abstrai a complexidade de JPA + ViaCEP em endpoints simples |
+
+---
+
+## Diagrama UML
+
+```mermaid
+classDiagram
+    class ClienteRestController {
+        <<Facade>>
+        +buscarTodos()
+        +buscarPorId(id)
+        +inserir(cliente)
+        +atualizar(id, cliente)
+        +deletar(id)
+    }
+
+    class ClienteService {
+        <<Strategy / interface>>
+        +buscarTodos()
+        +buscarPorId(id)
+        +inserir(cliente)
+        +atualizar(id, cliente)
+        +deletar(id)
+    }
+
+    class ClienteServiceImpl {
+        <<Singleton / Strategy>>
+        -clienteRepository
+        -enderecoRepository
+        -viaCepService
+        -salvarClienteComCep(cliente)
+    }
+
+    class ViaCepService {
+        <<OpenFeign>>
+        +consultarCep(cep)
+    }
+
+    class GlobalExceptionHandler {
+        <<ControllerAdvice>>
+        +handleClienteNotFound()
+        +handleGeneric()
+    }
+
+    ClienteRestController --> ClienteService
+    ClienteService <|.. ClienteServiceImpl
+    ClienteServiceImpl --> ViaCepService
+    ClienteServiceImpl --> ClienteRepository
+    ClienteServiceImpl --> EnderecoRepository
 
 ```
-├── padroes-projeto-java/     ← Padrões com Java Puro
-└── padroes-projeto-spring/   ← Padrões com Spring Boot 3
+
+---
+
+## Estrutura do Projeto
+
+Abaixo está representada a arquitetura de diretórios do projeto baseada na estrutura do Spring Boot:
+
+```
+padroes-projeto-spring/
+├── pom.xml
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── br/com/padroes/
+    │   │       ├── controller/
+    │   │       │   └── ClienteRestController.java
+    │   │       ├── exception/
+    │   │       │   ├── ClienteNotFoundException.java
+    │   │       │   └── GlobalExceptionHandler.java
+    │   │       ├── model/
+    │   │       │   ├── Cliente.java
+    │   │       │   └── Endereco.java
+    │   │       ├── repository/
+    │   │       │   ├── ClienteRepository.java
+    │   │       │   └── EnderecoRepository.java
+    │   │       ├── service/
+    │   │       │   ├── ClienteService.java
+    │   │       │   ├── ViaCepService.java
+    │   │       │   └── impl/
+    │   │       │       └── ClienteServiceImpl.java
+    │   │       └── Application.java
+    │   └── resources/
+    │       └── application.properties
+    └── test/
+        └── java/
+            └── br/com/padroes/
+
 ```
 
 ---
 
-## Padrões Implementados
+## Evoluções em relação ao projeto de referência
 
-| Padrão | Categoria | Java Puro | Spring Boot |
-|---|---|---|---|
-| Singleton | Criacional | 3 variações (Lazy, Eager, LazyHolder) | `@Service` / `@Repository` |
-| Strategy | Comportamental | `Comportamento` + `Robo` | `ClienteService` + `ClienteServiceImpl` |
-| Facade | Estrutural | `Facade` → CepApi + CrmService | `ClienteRestController` → JPA + ViaCEP |
+| Melhoria | Detalhe |
+| --- | --- |
+| Spring Boot 3.2.5 + Java 21 | Atualizado de Spring Boot 2.5.4 / Java 11 |
+| `jakarta.persistence` | Migrado de `javax.persistence` (obrigatório no Spring Boot 3+) |
+| `orElseThrow()` | Substituiu `Optional.get()` sem verificação |
+| Pacote `repository` separado | Repositórios fora do pacote `model` |
+| `GlobalExceptionHandler` | `@RestControllerAdvice` com tratamento centralizado de erros |
+| `ClienteNotFoundException` | Exceção customizada de negócio (Unchecked) |
+| `ResponseEntity.noContent()` | `DELETE` retorna 204 em vez de 200 vazio |
 
 ---
 
-## Módulos
+## Como Executar
 
-### [Java Puro](./padroes-projeto-java/README.md)
-Exemplos didáticos sem framework, focados em entender a essência de cada padrão.
+**Pré-requisito:** JDK 21 e Maven instalados.
 
-### [Spring Boot](./padroes-projeto-spring/README.md)
-API REST completa com integração à API ViaCEP, banco H2, Swagger e tratamento global de exceções.
+```bash
+cd padroes-projeto-spring
+mvn spring-boot:run
+
+```
+
+| Recurso | URL |
+| --- | --- |
+| API REST | `http://localhost:8080/clientes` |
+| Swagger UI | `http://localhost:8080/swagger-ui.html` |
+| H2 Console | `http://localhost:8080/h2-console` |
+
+---
+
+## Endpoints
+
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| `GET` | `/clientes` | Lista todos os clientes |
+| `GET` | `/clientes/{id}` | Busca cliente por ID |
+| `POST` | `/clientes` | Insere novo cliente |
+| `PUT` | `/clientes/{id}` | Atualiza cliente existente |
+| `DELETE` | `/clientes/{id}` | Remove cliente |
+
+### Exemplo de requisição POST
+
+```json
+{
+  "nome": "Venilton",
+  "endereco": {
+    "cep": "01310-100"
+  }
+}
+
+```
+
+O sistema consulta automaticamente o ViaCEP e persiste o endereço completo.
 
 ---
 
 ## Tecnologias
 
-- Java 21
-- Spring Boot 3.2.5
-- Spring Data JPA / OpenFeign
-- H2 Database
-- Springdoc OpenAPI (Swagger)
-- Maven
+* Java 21
+* Spring Boot 3.2.5
+* Spring Data JPA
+* Spring Web
+* OpenFeign
+* H2 Database
+* Springdoc OpenAPI 2.x (Swagger)
+* Maven
 
----
-
-## Autor
-
-Desenvolvido durante o **Bootcamp Santander 2026 - AI Java Back-end**
-Plataforma: [DIO — Digital Innovation One](https://www.dio.me/)
