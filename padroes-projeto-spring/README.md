@@ -1,3 +1,8 @@
+Aqui está o seu arquivo `README.md` atualizado e ajustado para refletir fielmente a estrutura de pacotes mostrada na sua imagem (onde o pacote raiz é `br.com.padroes` e a raiz do projeto no diretório é `padroes-projeto-spring`).
+
+---
+
+```markdown
 # Padrões de Projeto — Spring Boot
 
 Módulo do desafio **Padrões de Projeto com Java e Spring** — Bootcamp Santander 2026.
@@ -66,36 +71,45 @@ classDiagram
     ClienteServiceImpl --> ViaCepService
     ClienteServiceImpl --> ClienteRepository
     ClienteServiceImpl --> EnderecoRepository
+
 ```
 
 ---
 
 ## Estrutura do Projeto
 
+Abaixo está representada a arquitetura de diretórios do projeto baseada na estrutura do Spring Boot:
+
 ```
-lab-padroes-projeto-spring/
+padroes-projeto-spring/
 ├── pom.xml
-└── src/main/
-    ├── java/br/com/padroes/
-    │   ├── Application.java
-    │   ├── controller/
-    │   │   └── ClienteRestController.java
-    │   ├── exception/
-    │   │   ├── ClienteNotFoundException.java
-    │   │   └── GlobalExceptionHandler.java
-    │   ├── model/
-    │   │   ├── Cliente.java
-    │   │   └── Endereco.java
-    │   ├── repository/
-    │   │   ├── ClienteRepository.java
-    │   │   └── EnderecoRepository.java
-    │   └── service/
-    │       ├── ClienteService.java
-    │       ├── ViaCepService.java
-    │       └── impl/
-    │           └── ClienteServiceImpl.java
-    └── resources/
-        └── application.properties
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── br/com/padroes/
+    │   │       ├── controller/
+    │   │       │   └── ClienteRestController.java
+    │   │       ├── exception/
+    │   │       │   ├── ClienteNotFoundException.java
+    │   │       │   └── GlobalExceptionHandler.java
+    │   │       ├── model/
+    │   │       │   ├── Cliente.java
+    │   │       │   └── Endereco.java
+    │   │       ├── repository/
+    │   │       │   ├── ClienteRepository.java
+    │   │       │   └── EnderecoRepository.java
+    │   │       ├── service/
+    │   │       │   ├── ClienteService.java
+    │   │       │   ├── ViaCepService.java
+    │   │       │   └── impl/
+    │   │       │       └── ClienteServiceImpl.java
+    │   │       └── Application.java
+    │   └── resources/
+    │       └── application.properties
+    └── test/
+        └── java/
+            └── br/com/padroes/
+
 ```
 
 ---
@@ -103,7 +117,7 @@ lab-padroes-projeto-spring/
 ## Evoluções em relação ao projeto de referência
 
 | Melhoria | Detalhe |
-|---|---|
+| --- | --- |
 | Spring Boot 3.2.5 + Java 21 | Atualizado de Spring Boot 2.5.4 / Java 11 |
 | `jakarta.persistence` | Migrado de `javax.persistence` (obrigatório no Spring Boot 3+) |
 | `orElseThrow()` | Substituiu `Optional.get()` sem verificação |
@@ -119,12 +133,13 @@ lab-padroes-projeto-spring/
 **Pré-requisito:** JDK 21 e Maven instalados.
 
 ```bash
-cd lab-padroes-projeto-spring
+cd padroes-projeto-spring
 mvn spring-boot:run
+
 ```
 
 | Recurso | URL |
-|---|---|
+| --- | --- |
 | API REST | `http://localhost:8080/clientes` |
 | Swagger UI | `http://localhost:8080/swagger-ui.html` |
 | H2 Console | `http://localhost:8080/h2-console` |
@@ -134,7 +149,7 @@ mvn spring-boot:run
 ## Endpoints
 
 | Método | Endpoint | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | `/clientes` | Lista todos os clientes |
 | `GET` | `/clientes/{id}` | Busca cliente por ID |
 | `POST` | `/clientes` | Insere novo cliente |
@@ -150,6 +165,7 @@ mvn spring-boot:run
     "cep": "01310-100"
   }
 }
+
 ```
 
 O sistema consulta automaticamente o ViaCEP e persiste o endereço completo.
@@ -158,14 +174,17 @@ O sistema consulta automaticamente o ViaCEP e persiste o endereço completo.
 
 ## Tecnologias
 
-- Java 21
-- Spring Boot 3.2.5
-- Spring Data JPA
-- Spring Web
-- OpenFeign
-- H2 Database
-- Springdoc OpenAPI 2.x (Swagger)
-- Maven
+* Java 21
+* Spring Boot 3.2.5
+* Spring Data JPA
+* Spring Web
+* OpenFeign
+* H2 Database
+* Springdoc OpenAPI 2.x (Swagger)
+* Maven
 
----
+```
 
+Aliás, para liberar as funcionalidades de todos os apps, ative a [Atividade nos apps do Gemini](https://myactivity.google.com/product/gemini).
+
+```
