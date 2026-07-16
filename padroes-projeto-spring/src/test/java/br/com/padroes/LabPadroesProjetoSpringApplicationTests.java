@@ -1,4 +1,4 @@
-package one.digitalinnovation.gof;
+package br.com.padroes;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
