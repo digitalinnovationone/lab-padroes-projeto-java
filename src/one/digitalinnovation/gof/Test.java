@@ -9,6 +9,8 @@ import one.digitalinnovation.gof.strategy.ComportamentoAgressivo;
 import one.digitalinnovation.gof.strategy.ComportamentoDefensivo;
 import one.digitalinnovation.gof.strategy.ComportamentoNormal;
 import one.digitalinnovation.gof.strategy.Robo;
+import one.digitalinnovation.gof.factory.Notificacao;
+import one.digitalinnovation.gof.factory.NotificacaoFactory;
 
 public class Test {
 
@@ -52,6 +54,14 @@ public class Test {
 		
 		Facade facade = new Facade();
 		facade.migrarCliente("Venilton", "14801788");
+		
+		// Factory
+		
+		Notificacao notificacaoEmail = NotificacaoFactory.criarNotificacao("EMAIL");
+		notificacaoEmail.enviar("Bem-vindo ao sistema!");
+		
+		Notificacao notificacaoSms = NotificacaoFactory.criarNotificacao("SMS");
+		notificacaoSms.enviar("Seu código de verificação é 1234");
 	}
 
 }
